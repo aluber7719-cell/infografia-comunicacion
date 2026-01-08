@@ -1,0 +1,394 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Infografía: Estrategias Digitales para Comprensión Lectora</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background-color: #f5f5f5;
+            padding: 20px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+        }
+        
+        .infografia-container {
+            width: 100%;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        
+        .infografia {
+            background-color: white;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+        }
+        
+        .header {
+            background: linear-gradient(135deg, #8A2BE2, #6A1BC0);
+            color: white;
+            text-align: center;
+            padding: 25px 20px;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .header::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" preserveAspectRatio="none" opacity="0.1"><path d="M0,0 L100,0 L100,100 Z" fill="white"/></svg>');
+            background-size: cover;
+        }
+        
+        .main-title {
+            font-size: 2.8rem;
+            margin-bottom: 10px;
+            font-weight: 700;
+            letter-spacing: 0.5px;
+            position: relative;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.2);
+        }
+        
+        .subtitle {
+            font-size: 1.4rem;
+            font-weight: 300;
+            opacity: 0.9;
+            position: relative;
+        }
+        
+        .content {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            grid-auto-rows: minmax(250px, auto);
+            gap: 0;
+        }
+        
+        .block {
+            padding: 25px;
+            border-right: 1px solid #eee;
+            border-bottom: 1px solid #eee;
+            position: relative;
+            display: flex;
+            flex-direction: column;
+        }
+        
+        .block:nth-child(4n) {
+            border-right: none;
+        }
+        
+        .block:nth-child(n+5) {
+            border-bottom: none;
+        }
+        
+        .block-title {
+            color: #8A2BE2;
+            font-size: 1.3rem;
+            margin-bottom: 15px;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+        }
+        
+        .block-title::before {
+            content: "🟣";
+            margin-right: 8px;
+            font-size: 1.1rem;
+        }
+        
+        .block-content {
+            color: #333;
+            line-height: 1.6;
+            font-size: 1.05rem;
+            flex-grow: 1;
+        }
+        
+        .block-content ul {
+            padding-left: 20px;
+            margin-top: 10px;
+        }
+        
+        .block-content li {
+            margin-bottom: 8px;
+        }
+        
+        .block-image {
+            width: 100%;
+            height: 120px;
+            border-radius: 8px;
+            overflow: hidden;
+            margin-top: 15px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background-color: #f0f0f0;
+        }
+        
+        .image-placeholder {
+            width: 100%;
+            height: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 3rem;
+            color: #8A2BE2;
+            opacity: 0.7;
+        }
+        
+        .block-1 {
+            grid-column: span 2;
+            background-color: #f9f4ff;
+        }
+        
+        .block-2 {
+            grid-column: span 2;
+            background-color: #f5f0ff;
+        }
+        
+        .block-3, .block-4, .block-5, .block-6 {
+            background-color: #f0ebff;
+        }
+        
+        .block-7 {
+            grid-column: span 4;
+            background-color: #eae5ff;
+            text-align: center;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+        
+        .benefits-container {
+            display: flex;
+            justify-content: space-around;
+            margin-top: 20px;
+        }
+        
+        .benefit {
+            background-color: white;
+            border-radius: 10px;
+            padding: 20px;
+            width: 30%;
+            box-shadow: 0 5px 15px rgba(138, 43, 226, 0.1);
+            transition: transform 0.3s;
+            display: flex;
+            flex-direction: column;
+        }
+        
+        .benefit:hover {
+            transform: translateY(-5px);
+        }
+        
+        .benefit h3 {
+            color: #8A2BE2;
+            margin-bottom: 10px;
+            font-size: 1.2rem;
+        }
+        
+        .benefit-image {
+            height: 80px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 15px;
+            font-size: 2.5rem;
+        }
+        
+        /* Responsive design */
+        @media (max-width: 992px) {
+            .content {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            
+            .block {
+                border-right: 1px solid #eee;
+            }
+            
+            .block:nth-child(2n) {
+                border-right: none;
+            }
+            
+            .block:nth-child(n+3) {
+                border-bottom: 1px solid #eee;
+            }
+            
+            .block-1, .block-2 {
+                grid-column: span 1;
+            }
+            
+            .block-7 {
+                grid-column: span 2;
+            }
+            
+            .benefits-container {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            .benefit {
+                width: 90%;
+                margin-bottom: 15px;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .main-title {
+                font-size: 2.2rem;
+            }
+            
+            .content {
+                grid-template-columns: 1fr;
+            }
+            
+            .block {
+                border-right: none;
+                border-bottom: 1px solid #eee;
+            }
+            
+            .block:last-child {
+                border-bottom: none;
+            }
+            
+            .block-7 {
+                grid-column: span 1;
+            }
+        }
+        
+        @media print {
+            body {
+                background-color: white;
+                padding: 0;
+            }
+            
+            .infografia {
+                box-shadow: none;
+                border-radius: 0;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="infografia-container">
+        <div class="infografia">
+            <div class="header">
+                <h1 class="main-title">Estrategias digitales para la comprensión lectora de textos argumentativos</h1>
+                <p class="subtitle">Una guía visual para mejorar la interpretación y análisis de textos</p>
+            </div>
+            
+            <div class="content">
+                <div class="block block-1">
+                    <h2 class="block-title">¿QUÉ ES LA COMPRENSIÓN LECTORA?</h2>
+                    <div class="block-content">
+                        <p>Comprender un texto implica interpretar, reflexionar y construir significado a partir de la lectura. No se trata solo de leer palabras, sino de entender las ideas y la intención del autor.</p>
+                        <div class="block-image">
+                            <div class="image-placeholder">📖</div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="block block-2">
+                    <h2 class="block-title">¿POR QUÉ USAR RECURSOS DIGITALES?</h2>
+                    <div class="block-content">
+                        <ul>
+                            <li><strong>Incrementan la motivación</strong> por la lectura</li>
+                            <li><strong>Facilitan el acceso</strong> a diversos textos</li>
+                            <li><strong>Promueven la participación activa</strong> del estudiante</li>
+                        </ul>
+                        <div class="block-image">
+                            <div class="image-placeholder">💻</div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="block block-3">
+                    <h2 class="block-title">ESTRATEGIAS ANTES DE LA LECTURA</h2>
+                    <div class="block-content">
+                        <ul>
+                            <li>Activación de conocimientos previos</li>
+                            <li>Preguntas predictivas</li>
+                            <li>Videos o imágenes introductorias</li>
+                        </ul>
+                        <div class="block-image">
+                            <div class="image-placeholder">🔍</div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="block block-4">
+                    <h2 class="block-title">ESTRATEGIAS DURANTE LA LECTURA</h2>
+                    <div class="block-content">
+                        <ul>
+                            <li>Subrayado de ideas principales</li>
+                            <li>Anotaciones y comentarios</li>
+                            <li>Identificación de argumentos</li>
+                        </ul>
+                        <div class="block-image">
+                            <div class="image-placeholder">✏️</div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="block block-5">
+                    <h2 class="block-title">ESTRATEGIAS DESPUÉS DE LA LECTURA</h2>
+                    <div class="block-content">
+                        <ul>
+                            <li>Elaboración de resúmenes</li>
+                            <li>Organizadores gráficos</li>
+                            <li>Opinión crítica sobre el texto</li>
+                        </ul>
+                        <div class="block-image">
+                            <div class="image-placeholder">📊</div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="block block-6">
+                    <h2 class="block-title">ROL DEL ESTUDIANTE</h2>
+                    <div class="block-content">
+                        <p>El estudiante participa de manera activa, reflexiva y autónoma, utilizando recursos digitales para construir su propio aprendizaje.</p>
+                        <div class="block-image">
+                            <div class="image-placeholder">👨‍🎓</div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="block block-7">
+                    <h2 class="block-title">BENEFICIOS</h2>
+                    <div class="benefits-container">
+                        <div class="benefit">
+                            <div class="benefit-image">📈</div>
+                            <h3>Mejora la comprensión lectora</h3>
+                            <p>Desarrolla habilidades para interpretar y analizar textos de manera más efectiva.</p>
+                        </div>
+                        <div class="benefit">
+                            <div class="benefit-image">💡</div>
+                            <h3>Desarrolla el pensamiento crítico</h3>
+                            <p>Fomenta la capacidad de evaluar argumentos y formar opiniones fundamentadas.</p>
+                        </div>
+                        <div class="benefit">
+                            <div class="benefit-image">🎯</div>
+                            <h3>Favorece el aprendizaje significativo</h3>
+                            <p>Permite conectar nuevos conocimientos con experiencias previas.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>
